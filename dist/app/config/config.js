@@ -25,4 +25,6 @@ exports.default = {
     cloudinary_api_key: process.env.CLOUDINARY_API_KEY,
     cloudinary_api_secret: process.env.CLOUDINARY_API_SECRET,
     stripe_secrect: process.env.STRIPE_SECRET,
+    email_app_user: process.env.Email_APP_USER,
+    email_app_password: process.env.Email_APP_PASSWORD,
 };

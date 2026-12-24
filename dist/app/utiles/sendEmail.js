@@ -16,22 +16,29 @@ exports.sendEmail = void 0;
 const nodemailer_1 = __importDefault(require("nodemailer"));
 const config_1 = __importDefault(require("../config/config"));
 const sendEmail = (subject, to, html) => __awaiter(void 0, void 0, void 0, function* () {
+    const { email_app_user: user, email_app_password: pass } = config_1.default;
+    // Nobody waits for this function, so an error that leaves it would stop the whole server.
+    if (!user || !pass) {
+        console.error('Email not sent: Email_APP_USER or Email_APP_PASSWORD is missing in the settings.');
+        return;
+    }
     const transporter = nodemailer_1.default.createTransport({
         host: 'smtp.gmail.com',
         port: 587,
         secure: config_1.default.NODE_ENV === 'production',
-        auth: {
-            // TODO: replace `user` and `pass` values from <https://forwardemail.net>
-            user: 'aminul15-3832@diu.edu.bd',
-            pass: 'mfko fuxl ifzk ilzu',
-        },
+        auth: { user, pass },
     });
-    yield transporter.sendMail({
-        from: 'aminul15-3832@diu.edu.bd', // sender address
-        to, // list of receivers
-        subject, // Subject line
-        text: '', // plain text body
-        html, // html body
-    });
+    try {
+        yield transporter.sendMail({
+            from: user, // sender address
+            to, // list of receivers
+            subject, // Subject line
+            text: '', // plain text body
+            html, // html body
+        });
+    }
+    catch (error) {
+        console.error('Email not sent:', error instanceof Error ? error.message : error);
+    }
 });
 exports.sendEmail = sendEmail;
